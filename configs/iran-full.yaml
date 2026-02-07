@@ -1,0 +1,47 @@
+run_id: auto
+output_dir: runs
+
+resolvers_builtin: true
+resolver_files:
+  - configs/community-resolvers.txt
+resolver_urls: []
+
+test_domains_custom_files: []
+blocklist_sensitive_file: null
+
+rounds: 5
+timeout_ms: 1500
+concurrency: 300
+per_resolver_concurrency: 15
+
+use_udp: true
+use_tcp: true
+include_ipv6: true
+
+max_resolvers: null
+max_domains: null
+two_phase: true
+deep_rounds: 3
+deep_max_resolvers: 15
+deep_use_tcp: true
+deep_record_types:
+  - A
+  - AAAA
+  - CNAME
+  - NS
+
+doh_baselines:
+  - https://cloudflare-dns.com/dns-query
+  - https://dns.google/dns-query
+doh_timeout_s: 5.0
+doh_concurrency: 30
+baseline_max_time_s: 20.0
+
+record_types:
+  - A
+  - AAAA
+  - CNAME
+  - NS
+
+keep_sample_rate: 0.4
+max_samples: 40000

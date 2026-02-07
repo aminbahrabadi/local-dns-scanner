@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dnsscan"
+version = "0.1.0"
+description = "Production-grade DNS scanner/benchmarking tool"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Amin Bahrabadi"}]
+dependencies = [
+  "typer>=0.12.3",
+  "pydantic>=2.7.1",
+  "pydantic-settings>=2.3.1",
+  "PyYAML>=6.0.1",
+  "dnspython>=2.6.1",
+  "httpx[http2] (>=0.28.1,<0.29.0)",
+  "rich>=13.7.1",
+  "plotly>=5.22.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.2.0"]
+
+[project.scripts]
+dnsscan = "dnsscan.cli:app"
+
+[tool.poetry]
+name = "dnsscan"
+version = "0.1.0"
+description = "Production-grade DNS scanner/benchmarking tool"
+readme = "README.md"
+authors = ["Amin Bahrabadi"]
+license = "MIT"
+packages = [{include = "dnsscan", from = "src"}]
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+typer = ">=0.12.3"
+pydantic = ">=2.7.1"
+pydantic-settings = ">=2.3.1"
+PyYAML = ">=6.0.1"
+dnspython = ">=2.6.1"
+httpx = ">=0.27.0"
+rich = ">=13.7.1"
+plotly = ">=5.22.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = ">=8.2.0"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

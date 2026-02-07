@@ -1,0 +1,88 @@
+# Iran-tuned defaults
+run_id: auto
+output_dir: runs
+
+resolvers_builtin: true
+resolver_files: []
+resolver_urls: []
+
+# Domains to probe
+# Add your own domain file(s) for local services or sensitive checks.
+test_domains_global:
+  - google.com
+  - cloudflare.com
+  - wikipedia.org
+  - github.com
+  - microsoft.com
+  - apple.com
+  - amazon.com
+  - mozilla.org
+
+test_domains_cdn:
+  - cdn.jsdelivr.net
+  - ajax.googleapis.com
+  - fonts.googleapis.com
+  - static.cloudflareinsights.com
+  - images.unsplash.com
+
+test_domains_custom_files: []
+blocklist_sensitive_file: null
+
+rounds: 3
+timeout_ms: 1200
+retries: 1
+concurrency: 200
+per_resolver_concurrency: 10
+
+global_rate_limit_qps: null
+per_resolver_qps: 50
+
+use_udp: true
+use_tcp: true
+
+source_ip: null
+source_interface: null
+include_ipv6: false
+
+max_resolvers: 25
+max_domains: 5
+two_phase: true
+deep_rounds: 2
+deep_max_resolvers: 10
+deep_use_tcp: true
+deep_record_types:
+  - A
+  - AAAA
+  - CNAME
+  - NS
+
+# Baseline DoH providers (RFC 8484)
+doh_baselines:
+  - https://cloudflare-dns.com/dns-query
+  - https://dns.google/dns-query
+doh_timeout_s: 5.0
+doh_concurrency: 20
+baseline_enabled: false
+baseline_max_time_s: 15.0
+
+record_types:
+  - A
+  - AAAA
+  - CNAME
+  - NS
+
+ttl_min: 30
+ttl_max: 86400
+
+walled_garden_ips: []
+
+keep_sample_rate: 0.25
+max_samples: 20000
+
+weights:
+  latency: 0.35
+  reliability: 0.25
+  correctness: 0.35
+  penalties: 0.05
+
+json_logs: false
